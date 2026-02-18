@@ -1,0 +1,88 @@
+{% extends 'ulayout/base.html' %}
+{% block userblock %}
+
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">Transfer Money</h4>
+    </div>
+
+    <div class="card-body">
+      {% if msg %}
+        <div class="alert alert-info text-center">{{ msg }}</div>
+      {% endif %}
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <!-- Receiver Account Number -->
+        <div class="mb-3">
+          <label for="receiver_account" class="form-label">Receiver Account No.</label>
+          <input type="text" class="form-control" id="receiver_account" name="receiver_account" required>
+        </div>
+
+        <!-- Receiver Name (shown dynamically using JS) -->
+        <div class="mb-3" id="receiver_name_box" style="display: none;">
+          <label class="form-label">Receiver Name</label>
+          <input type="text" class="form-control" id="receiver_name" readonly>
+        </div>
+
+        <!-- Amount -->
+        <div class="mb-3">
+          <label for="amount" class="form-label">Amount (₹)</label>
+          <input type="number" class="form-control" id="amount" name="amount" min="1" required>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label for="password" class="form-label">Enter Your Password</label>
+          <input type="password" class="form-control" id="password" name="password" required>
+        </div>
+
+        <!-- Balance -->
+        {% if balance is not None %}
+        <div class="mb-3 text-muted">
+          <strong>Your Current Balance:</strong> ₹{{ balance }}
+        </div>
+        {% endif %}
+
+        <!-- Submit Button -->
+        <div class="d-grid">
+          <button type="submit" class="btn btn-success">Transfer</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card-footer text-center">
+      <a href="{% url 'userhome' %}" class="btn btn-outline-secondary btn-sm">Back to Home</a>
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript for Live Name Lookup -->
+<script>
+  document.getElementById('receiver_account').addEventListener('input', function () {
+    const accountNo = this.value.trim();
+
+    if (accountNo.length >= 1) {
+      fetch(`/get_receiver_name/?account_number=${accountNo}`)
+        .then(response => {
+          if (!response.ok) throw new Error("Not found");
+          return response.json();
+        })
+        .then(data => {
+          document.getElementById('receiver_name_box').style.display = 'block';
+          document.getElementById('receiver_name').value = data.name;
+        })
+        .catch(error => {
+          document.getElementById('receiver_name_box').style.display = 'none';
+          document.getElementById('receiver_name').value = '';
+        });
+    } else {
+      document.getElementById('receiver_name_box').style.display = 'none';
+      document.getElementById('receiver_name').value = '';
+    }
+  });
+</script>
+
+{% endblock %}

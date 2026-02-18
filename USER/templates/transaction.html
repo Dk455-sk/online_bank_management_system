@@ -1,0 +1,41 @@
+{% extends "ulayout/base.html" %}
+{% block userblock %}
+<head>
+    <title>Transaction Form</title>
+</head>
+<body>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4 class="mb-0">Transaction Form</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="amt" class="form-label">Amount</label>
+                            <input type="text" id="amt" name="amt" class="form-control" placeholder="Enter the amount">
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <button type="submit" name="TransactionType" value="Deposit" class="btn btn-success w-45">
+                                Deposit
+                            </button>
+                            <button type="submit" name="TransactionType" value="Withdraw" class="btn btn-danger w-45">
+                                Withdraw
+                            </button>
+                        </div>
+                    </form>
+                    {% if msg %}
+                    <div class="alert alert-info mt-4 text-center">
+                        {{ msg }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+{% endblock %}

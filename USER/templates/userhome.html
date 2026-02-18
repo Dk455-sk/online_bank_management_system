@@ -1,0 +1,141 @@
+{% extends "ulayout/base.html" %}
+{% load static %}
+
+{% block userblock %}
+
+<style>
+  /* Custom colors */
+  .section-primary-bg {
+    background-color: #007bff;
+    color: white;
+  }
+  .section-secondary-bg {
+    background-color: #6c757d;
+    color: white;
+  }
+  .section-light-bg {
+    background-color: #f8f9fa;
+  }
+  .section-accent-bg {
+    background-color: #17a2b8;
+    color: white;
+  }
+
+  /* Buttons hover */
+  .btn-custom-primary:hover {
+    background-color: #0056b3;
+    border-color: #004085;
+  }
+
+  .btn-custom-success:hover {
+    background-color: #19692c;
+    border-color: #155724;
+  }
+
+  /* Icon colors */
+  .icon-primary {
+    color: #0d6efd;
+  }
+  .icon-success {
+    color: #198754;
+  }
+  .icon-secondary {
+    color: #6c757d;
+  }
+  .icon-accent {
+    color: #17a2b8;
+  }
+</style>
+
+<div>
+
+  <!-- Header Banner with Primary Background -->
+  <section class="section-primary-bg py-5 text-center position-relative" style="background-image: url('images/bank2.jpg'); background-size: cover; background-position: center;">
+    <div style="background-color: rgba(0,0,0,0.5); padding: 4rem 1rem; border-radius: 12px; max-width: 700px; margin: auto;">
+      <h1 class="display-4 fw-bold mb-3">Welcome, {{ name|default:"Guest" }}</h1>
+      <p class="lead">Your financial journey starts here with <strong>YourBank</strong>.</p>
+    </div>
+  </section>
+
+
+  <!-- Motivational Section with Accent Background -->
+  <section class="section-accent-bg py-5 px-3 px-md-5">
+    <h2 class="mb-3 text-center">Empowering Your Financial Future</h2>
+    <p class="lead text-center mx-auto" style="max-width: 800px;">
+      At YourBank, we believe in helping you unlock your potential and achieve your dreams.
+      Whether it’s saving for a home, starting a business, or securing your retirement, we’ve got your back.
+    </p>
+    <p class="text-center mx-auto" style="max-width: 700px;">
+      Our dedicated team provides tailored financial solutions designed to fit your lifestyle and goals.
+      Your success is our priority.
+    </p>
+  </section>
+
+  <!-- Services Section with Light Background -->
+  <section class="section-light-bg py-5 px-3 px-md-5">
+    <h2 class="mb-4 text-center text-primary">Our Services</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="p-4 border rounded shadow-sm h-100 d-flex flex-column">
+          <div class="mb-3 fs-1 icon-primary">
+            <i class="bi bi-wallet2"></i>
+          </div>
+          <h4>Savings & Checking</h4>
+          <p>Secure your money with flexible savings and checking accounts that grow with you.</p>
+          <a href="#" class="btn btn-primary btn-custom-primary mt-auto align-self-start">View Account</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="p-4 border rounded shadow-sm h-100 d-flex flex-column">
+          <div class="mb-3 fs-1 icon-success">
+            <i class="bi bi-cash-stack"></i>
+          </div>
+          <h4>Loans & Credit</h4>
+          <p>Need funds for a new car, education, or home? Explore our competitive loan options.</p>
+          <a href="#" class="btn btn-success btn-custom-success mt-auto align-self-start">Apply for Loan</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="p-4 border rounded shadow-sm h-100 d-flex flex-column">
+          <div class="mb-3 fs-1 icon-secondary">
+            <i class="bi bi-headset"></i>
+          </div>
+          <h4>Customer Support</h4>
+          <p>Have questions? Our support team is here 24/7 to help you with your banking needs.</p>
+          <a href="#" class="btn btn-outline-secondary mt-auto align-self-start">Contact Support</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Financial Tips Section with Secondary Background -->
+  <section class="section-secondary-bg py-5 px-3 px-md-5">
+    <h2 class="mb-3 text-center">Financial Tips for You</h2>
+    <ul class="list-group list-group-flush mx-auto" style="max-width: 700px;">
+      <li class="list-group-item bg-secondary text-white border-0">Set realistic savings goals and track your progress regularly.</li>
+      <li class="list-group-item bg-secondary text-white border-0">Review your budget monthly to manage expenses effectively.</li>
+      <li class="list-group-item bg-secondary text-white border-0">Build an emergency fund covering 3-6 months of expenses.</li>
+      <li class="list-group-item bg-secondary text-white border-0">Maintain a good credit score by paying bills on time.</li>
+      <li class="list-group-item bg-secondary text-white border-0">Invest wisely to grow your wealth over time.</li>
+    </ul>
+  </section>
+
+  <!-- Closing Motivational Call with Accent Background -->
+  <section class="section-accent-bg text-center py-5 px-3 px-md-5">
+    <h3 class="text-white mb-3">Ready to Take the Next Step?</h3>
+    <p class="mb-4 mx-auto" style="max-width: 700px;">
+      Join thousands of satisfied customers who trust YourBank to manage their finances and help achieve their goals.
+      Your future starts now — let's build it together.
+    </p>
+    <a href="#" class="btn btn-lg btn-light me-3">Get Started</a>
+    <a href="#" class="btn btn-lg btn-outline-light">Need Help?</a>
+  </section>
+
+</div>
+
+<!-- Bootstrap Icons CDN -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+{% endblock %}

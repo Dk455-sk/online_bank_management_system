@@ -1,0 +1,48 @@
+{% extends 'ulayout/base.html' %}
+{% block userblock %}
+<head>
+    <title>Transaction History</title>
+</head>
+<body>
+<div class="container my-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center">
+            <h3 class="mb-0">Transaction History</h3>
+        </div>
+        <div class="card-body p-4">
+            {% if data %}
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover text-center align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Date</th>
+                                <th>Transaction</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in data %}
+                                <tr class="{% if item.type == 'Deposit' %}table-success{% else %}table-danger{% endif %}">
+                                    <td>{{ item.date }}</td>
+                                    <td>
+                                        {% if item.type == 'Deposit' %}
+                                            + ₹{{ item.amount }}
+                                        {% else %}
+                                            - ₹{{ item.amount }}
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-center text-muted">No transactions found.</p>
+            {% endif %}
+        </div>
+        <div class="card-footer bg-light text-center">
+            <h5 class="mb-0">Total Deposit Amount: ₹{{ total_deposit }}</h5>
+        </div>
+    </div>
+</div>
+</body>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'ulayout/base.html' %}
+{% block userblock %}
+
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">Your Profile</h4>
+      <a href="{% url 'edit_profile' %}" class="btn btn-light btn-sm">Edit Profile</a>
+    </div>
+    <div class="card-body">
+      {% if profile %}
+      <ul class="list-group">
+        <li class="list-group-item"><strong>Account Number:</strong> {{ profile.account_no }}</li>
+        <li class="list-group-item"><strong>Name:</strong> {{ profile.user_name }}</li>
+        <li class="list-group-item"><strong>Email:</strong> {{ profile.email }}</li>
+        <li class="list-group-item"><strong>Mobile Number:</strong> {{ profile.mobile_no }}</li>
+      </ul>
+      {% else %}
+        <p class="text-danger">Profile not found.</p>
+      {% endif %}
+    </div>
+    <div class="card-footer text-center">
+      <a href="{% url 'userhome' %}" class="btn btn-outline-secondary btn-sm">Back to Home</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

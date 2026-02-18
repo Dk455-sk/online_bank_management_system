@@ -1,0 +1,28 @@
+{% extends "hlayout/base.html" %}
+{% load static %}
+
+{% block homeblock %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<div class="container my-5 py-5">
+  <div class="row align-items-center">
+    <!-- Text content -->
+    <div class="col-lg-6 text-center text-lg-start mb-4 mb-lg-0">
+      <h1 class="display-4 fw-bold text-primary">Welcome to the Online Banking System</h1>
+      <p class="lead text-muted mt-3 mb-4">
+        Secure. Reliable. Fast.<br>
+        Manage your money anytime, anywhere.
+      </p>
+      <div>
+        <a href="{% url 'login' %}" class="btn btn-primary btn-lg me-3 mb-2">Login</a>
+        <a href="{% url 'signup' %}" class="btn btn-outline-secondary btn-lg mb-2">Open an Account</a>
+      </div>
+    </div>
+
+    <!-- Image -->
+    <div class="col-lg-6 text-center">
+      <img src="{% static 'images/bank.jpg' %}" alt="Banking Illustration" class="img-fluid rounded shadow" style="max-height: 350px;">
+    </div>
+  </div>
+</div>
+{% endblock %}
